@@ -229,6 +229,10 @@ pre { white-space: pre-wrap; max-height: 220px; overflow: auto; color: #b7c8dd; 
       commands.textContent = [
         '# On your development computer, inside the repository:',
         'git status',
+        'git switch ' + shellQuote(branch),
+        'git pull --ff-only origin ' + shellQuote(branch),
+        '',
+        '# IMPORTANT: Stop if the pull fails. Never export an outdated branch.',
         'git bundle create ' + shellQuote(repo.id + '-' + branch.replace(/\//g, '-') + '.bundle') +
           ' ' + shellQuote('refs/heads/' + branch),
         'git bundle verify ' + shellQuote(repo.id + '-' + branch.replace(/\//g, '-') + '.bundle'),
@@ -238,7 +242,7 @@ pre { white-space: pre-wrap; max-height: 220px; overflow: auto; color: #b7c8dd; 
     };
     select.onchange = renderExport;
     renderExport();
-    exportLabel.textContent = 'Create the snapshot from a committed local branch (uncommitted changes are not included):';
+    exportLabel.textContent = 'Update the selected branch from origin before exporting. Stop if git pull fails; uncommitted changes are not included:';
     const progress = document.createElement('progress');
     progress.max = 100;
     progress.value = 0;
